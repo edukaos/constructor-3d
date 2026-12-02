@@ -1,0 +1,38 @@
+/* ===== Sistema de diseño Quirón =====
+   Misma letra y colores que el portal, Qlamps y el curso (guía: tokens de Quirón).
+   Va al final: pisa letra, colores de texto, foco y los últimos violetas. No cambia tamaños ni lugares. */
+
+/* Letra: Poppins Regular y Bold, IBM Plex Mono para números. Servidas desde la app (funciona sin conexión).
+   La negrita va al 94 % (size-adjust): Poppins Bold es más ancha, así títulos y negritas quedan un punto más chicos. */
+@font-face{font-family:"Poppins";font-style:normal;font-weight:100 500;font-display:swap;src:url(../fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600 900;font-display:swap;size-adjust:94%;src:url(../fonts/poppins-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+
+/* Colores de la guía (oscuro por defecto, claro a pedido) */
+:root{
+  --q-ink:#F4F6FC;--q-ink-2:#D3DEEF;--q-muted:#AFC5E6;--q-link:#9CC7FF;--q-ok:#5BE584;--q-danger:#FF8A80;--q-focus:#F5C451;--q-accent-ink:#F7CE70;
+  --bg:#081424;--tx:var(--q-ink);--tx-2:var(--q-ink-2);--tx-3:var(--q-muted);--mut:var(--q-muted);
+  --sans:"Poppins","Segoe UI",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+:root[data-theme="light"]{
+  --q-ink:#172C47;--q-ink-2:#33496A;--q-muted:#4F6787;--q-link:#1F5FAE;--q-ok:#1A6F38;--q-danger:#B3261E;--q-focus:#8A5A06;--q-accent-ink:#8A5A06;
+  --bg:#E5EBF3;--tx:var(--q-ink);--tx-2:var(--q-ink-2);--tx-3:var(--q-muted);--mut:var(--q-muted);
+}
+
+body{font-family:var(--sans);letter-spacing:0}
+button,input,select,textarea,#cmdk input{font-family:var(--sans)}
+#smallscr{font-family:var(--sans)}
+
+/* Números que cambian: medidas, posiciones y atajos */
+input[type=number],#dims label.ax input,.pnl label output,#help kbd,#status #stVer{font-family:var(--mono)}
+
+/* Foco de teclado: anillo ámbar (antes violeta) */
+:focus-visible{outline:3px solid var(--q-focus);outline-offset:3px}
+input:focus-visible,select:focus-visible{outline-offset:0}
+
+/* Íconos grandes de la barra derecha: azul «se toca» en vez de violeta */
+#rrail button svg{color:var(--q-link)}
+
+/* Avisos en ámbar con el ámbar de texto de la guía */
+#toolp .alst,#toolp .alinfo{color:var(--q-accent-ink)}
+#toolp .alst b,#toolp .alinfo b{color:var(--q-ink)}
