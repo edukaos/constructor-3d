@@ -36,3 +36,12 @@ input:focus-visible,select:focus-visible{outline-offset:0}
 /* Avisos en ámbar con el ámbar de texto de la guía */
 #toolp .alst,#toolp .alinfo{color:var(--q-accent-ink)}
 #toolp .alst b,#toolp .alinfo b{color:var(--q-ink)}
+
+/* Celular: el botón «Agregar» entero sin tapar la barra; la barra empieza a la izquierda
+   (estaba centrada y el primer menú quedaba fuera de la pantalla) y el nombre, que no entraba y se veía cortado, sale de la barra */
+@media (max-width:760px){
+  html body .rplus{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;width:60px;height:56px;border-radius:14px;font-size:12px;gap:1px}
+  html body .rplus svg{width:24px;height:24px}
+  #topbar{padding-left:76px!important;justify-content:flex-start!important}
+  #topbar .logo,#topbar #savest{display:none!important}
+}
