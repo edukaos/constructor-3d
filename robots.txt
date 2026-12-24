@@ -1,0 +1,4 @@
+# Páginas públicas de Constructor 3D
+User-agent: *
+Allow: /
+Sitemap: https://constructor.quiron3d.com/sitemap.xml
